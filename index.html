@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soluções minimalistas em HTML, CSS e JavaScript para comparação rigorosa de 2 e 3 números com validação de inputs e outputs.">
+    <title>Comparadores Numéricos — 2 e 3 Números</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="imagens/images.png">
+</head>
+
+
+<body>
+
+    <div class="contentor-principal">
+        <header class="cabecalho-pagina">
+            <span class="etiqueta-superior">Análise Numérica &amp; Validação</span>
+            <h1>Comparadores Numéricos Minimalistas</h1>
+            <p>Duas soluções independentes para comparar 2 ou 3 números com validação rigorosa de entradas e saídas.</p>
+        </header>
+
+        <nav class="navegacao-separadores" role="tablist" aria-label="Escolher tipo de comparador">
+            <button type="button" class="btn-separador" id="tab-2" role="tab" aria-selected="true" aria-controls="solucao-2" onclick="alternarSeparador(2)">
+                1. Comparador de 2 Números
+            </button>
+            <button type="button" class="btn-separador" id="tab-3" role="tab" aria-selected="false" aria-controls="solucao-3" onclick="alternarSeparador(3)">
+                2. Comparador de 3 Números
+            </button>
+        </nav>
+
+        <section id="solucao-2" class="painel-solucao" role="tabpanel" aria-labelledby="tab-2">
+            <div class="topo-cartao">
+                <div>
+                    <h2>Solução 1 — Comparador de 2 Números</h2>
+                    <span>Identifica maior, menor, igualdades e diferença total entre dois valores</span>
+                </div>
+            </div>
+
+            <form id="form-comp-2" novalidate>
+                <fieldset class="grupo-campos">
+                    <legend class="legenda-secao">Introduza os dois valores numéricos</legend>
+                    <div class="grelha-inputs-2">
+                        <div class="campo-wrapper">
+                            <label for="n2-1">Número 1 <small>Obrigatório</small></label>
+                            <input type="number" id="n2-1" name="n2-1" step="any" value="18" placeholder="Ex.: 18" required>
+                        </div>
+                        <div class="campo-wrapper">
+                            <label for="n2-2">Número 2 <small>Obrigatório</small></label>
+                            <input type="number" id="n2-2" name="n2-2" step="any" value="42" placeholder="Ex.: 42" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="barra-exemplos" aria-label="Exemplos rápidos">
+                    <span>Testar casos:</span>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(2, [18, 42])">Diferentes (18, 42)</button>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(2, [25, 25])">Iguais (25, 25)</button>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(2, [-12.5, -3.2])">Negativos e Decimais</button>
+                </div>
+
+                <div class="acoes-formulario">
+                    <button type="submit" class="btn-primario">Comparar 2 Números</button>
+                    <button type="reset" class="btn-secundario">Limpar Campos</button>
+                </div>
+
+                <div id="feedback-2" class="caixa-feedback" role="alert" aria-live="polite"></div>
+
+                <div class="secao-resultados">
+                    <div class="grelha-metricas">
+                        <div class="cartao-metrica destaque-max">
+                            <span class="metrica-rotulo">Maior Número</span>
+                            <output id="out2-maior" class="metrica-valor" for="n2-1 n2-2">42</output>
+                            <span id="det2-maior" class="metrica-detalhe">Corresponde ao Número 2</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-min">
+                            <span class="metrica-rotulo">Menor Número</span>
+                            <output id="out2-menor" class="metrica-valor" for="n2-1 n2-2">18</output>
+                            <span id="det2-menor" class="metrica-detalhe">Corresponde ao Número 1</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-iguais">
+                            <span class="metrica-rotulo">Números Iguais</span>
+                            <output id="out2-iguais" class="metrica-valor" for="n2-1 n2-2">Nenhum número é igual</output>
+                            <span id="det2-iguais" class="metrica-detalhe">Os dois valores são distintos</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-diferentes">
+                            <span class="metrica-rotulo">Todos Diferentes?</span>
+                            <output id="out2-diferentes" class="metrica-valor" for="n2-1 n2-2">Sim, todos os números são diferentes</output>
+                            <span id="det2-diferentes" class="metrica-detalhe">Amplitude: 24</span>
+                        </div>
+                    </div>
+
+                    <div class="painel-visualizacao">
+                        <div class="cabecalho-grafico">
+                            <span>Proporção Visual</span>
+                            <small id="ordem-2">Ordem crescente: 18 &le; 42</small>
+                        </div>
+                        <div class="lista-barras" id="barras-2"></div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section id="solucao-3" class="painel-solucao" role="tabpanel" aria-labelledby="tab-3" hidden>
+            <div class="topo-cartao">
+                <div>
+                    <h2>Solução 2 — Comparador de 3 Números</h2>
+                    <span>Analisa maior, menor, pares ou trios iguais e unicidade entre três valores</span>
+                </div>
+            </div>
+
+            <form id="form-comp-3" novalidate>
+                <fieldset class="grupo-campos">
+                    <legend class="legenda-secao">Introduza os três valores numéricos</legend>
+                    <div class="grelha-inputs-3">
+                        <div class="campo-wrapper">
+                            <label for="n3-1">Número 1 <small>Obrigatório</small></label>
+                            <input type="number" id="n3-1" name="n3-1" step="any" value="15" placeholder="Ex.: 15" required>
+                        </div>
+                        <div class="campo-wrapper">
+                            <label for="n3-2">Número 2 <small>Obrigatório</small></label>
+                            <input type="number" id="n3-2" name="n3-2" step="any" value="40" placeholder="Ex.: 40" required>
+                        </div>
+                        <div class="campo-wrapper">
+                            <label for="n3-3">Número 3 <small>Obrigatório</small></label>
+                            <input type="number" id="n3-3" name="n3-3" step="any" value="15" placeholder="Ex.: 15" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="barra-exemplos" aria-label="Exemplos rápidos">
+                    <span>Testar casos:</span>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(3, [15, 40, 15])">Dois iguais (15, 40, 15)</button>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(3, [10, 25, 50])">Todos diferentes (10, 25, 50)</button>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(3, [7, 7, 7])">Todos iguais (7, 7, 7)</button>
+                    <button type="button" class="btn-exemplo" onclick="aplicarExemplo(3, [-8.5, 0, 4.25])">Negativos e Decimais</button>
+                </div>
+
+                <div class="acoes-formulario">
+                    <button type="submit" class="btn-primario">Comparar 3 Números</button>
+                    <button type="reset" class="btn-secundario">Limpar Campos</button>
+                </div>
+
+                <div id="feedback-3" class="caixa-feedback" role="alert" aria-live="polite"></div>
+
+                <div class="secao-resultados">
+                    <div class="grelha-metricas">
+                        <div class="cartao-metrica destaque-max">
+                            <span class="metrica-rotulo">Maior Número</span>
+                            <output id="out3-maior" class="metrica-valor" for="n3-1 n3-2 n3-3">40</output>
+                            <span id="det3-maior" class="metrica-detalhe">Corresponde ao Número 2</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-min">
+                            <span class="metrica-rotulo">Menor Número</span>
+                            <output id="out3-menor" class="metrica-valor" for="n3-1 n3-2 n3-3">15</output>
+                            <span id="det3-menor" class="metrica-detalhe">Corresponde a: Número 1, Número 3</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-iguais">
+                            <span class="metrica-rotulo">Números Iguais</span>
+                            <output id="out3-iguais" class="metrica-valor" for="n3-1 n3-2 n3-3">Número 1 e Número 3 (valor 15)</output>
+                            <span id="det3-iguais" class="metrica-detalhe">Existe 1 par de números iguais</span>
+                        </div>
+
+                        <div class="cartao-metrica destaque-diferentes">
+                            <span class="metrica-rotulo">Todos Diferentes?</span>
+                            <output id="out3-diferentes" class="metrica-valor" for="n3-1 n3-2 n3-3">Não, existem números iguais</output>
+                            <span id="det3-diferentes" class="metrica-detalhe">Amplitude: 25</span>
+                        </div>
+                    </div>
+
+                    <div class="painel-visualizacao">
+                        <div class="cabecalho-grafico">
+                            <span>Proporção Visual</span>
+                            <small id="ordem-3">Ordem crescente: 15 &le; 15 &le; 40</small>
+                        </div>
+                        <div class="lista-barras" id="barras-3"></div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <footer class="rodape-pagina">
+            Desenvolvido com HTML5 Semântico, CSS3 Modular e JavaScript ES6+ &middot; Validação rigorosa de entradas e saídas.
+        </footer>
+    </div>
+
+    <script>
+        'use strict';
+
+        function formatarNumero(num) {
+            if (!Number.isFinite(num)) return '—';
+            const limpo = Math.round(num * 1e10) / 1e10;
+            return String(limpo);
+        }
+
+        function validarEntradas(inputs) {
+            const valores = [];
+
+            inputs.forEach(input => input.classList.remove('campo-invalido'));
+
+            for (let i = 0; i < inputs.length; i++) {
+                const input = inputs[i];
+                const textoBruto = input.value.trim();
+
+                if (textoBruto === '') {
+                    input.classList.add('campo-invalido');
+                    return {
+                        valido: false,
+                        valores: [],
+                        mensagemErro: `Por favor, preencha o campo "Número ${i + 1}" antes de comparar.`
+                    };
+                }
+
+                const numeroConvertido = Number(textoBruto);
+
+                if (Number.isNaN(numeroConvertido) || !Number.isFinite(numeroConvertido)) {
+                    input.classList.add('campo-invalido');
+                    return {
+                        valido: false,
+                        valores: [],
+                        mensagemErro: `O valor introduzido no "Número ${i + 1}" não é um número real válido.`
+                    };
+                }
+
+                valores.push(numeroConvertido);
+            }
+
+            return { valido: true, valores, mensagemErro: '' };
+        }
+
+        function analisarNumeros(nums) {
+            const maior = Math.max(...nums);
+            const menor = Math.min(...nums);
+            const amplitude = maior - menor;
+
+            const posicoesMaior = [];
+            const posicoesMenor = [];
+
+            nums.forEach((valor, indice) => {
+                if (valor === maior) posicoesMaior.push(`Número ${indice + 1}`);
+                if (valor === menor) posicoesMenor.push(`Número ${indice + 1}`);
+            });
+
+            const mapaOcorrencias = new Map();
+            nums.forEach((valor, indice) => {
+                if (!mapaOcorrencias.has(valor)) {
+                    mapaOcorrencias.set(valor, []);
+                }
+                mapaOcorrencias.get(valor).push(`Número ${indice + 1}`);
+            });
+
+            const gruposIguais = [];
+            mapaOcorrencias.forEach((etiquetas, valor) => {
+                if (etiquetas.length > 1) {
+                    gruposIguais.push({ etiquetas, valor });
+                }
+            });
+
+            let textoIguais = '';
+            let detalheIguais = '';
+            let todosDiferentes = false;
+            let textoDiferentes = '';
+
+            if (gruposIguais.length === 0) {
+                textoIguais = 'Nenhum número é igual';
+                detalheIguais = `Todos os ${nums.length} valores são distintos entre si`;
+                todosDiferentes = true;
+                textoDiferentes = 'Sim, todos os números são diferentes';
+            } else if (gruposIguais[0].etiquetas.length === nums.length) {
+                textoIguais = `Todos os números são iguais (valor ${formatarNumero(maior)})`;
+                detalheIguais = gruposIguais[0].etiquetas.join(', ');
+                todosDiferentes = false;
+                textoDiferentes = 'Não, existem números iguais';
+            } else {
+                const descricoes = gruposIguais.map(g => {
+                    const listaNomes = g.etiquetas.join(' e ');
+                    return `${listaNomes} (valor ${formatarNumero(g.valor)})`;
+                });
+                textoIguais = descricoes.join('; ');
+                detalheIguais = 'Igualdade parcial detetada';
+                todosDiferentes = false;
+                textoDiferentes = 'Não, existem números iguais';
+            }
+
+            const ordenados = [...nums].sort((a, b) => a - b);
+
+            if (!Number.isFinite(maior) || !Number.isFinite(menor) || menor > maior) {
+                throw new Error('Falha na verificação de integridade dos resultados.');
+            }
+
+            return {
+                maior,
+                menor,
+                amplitude,
+                posicoesMaior,
+                posicoesMenor,
+                textoIguais,
+                detalheIguais,
+                todosDiferentes,
+                textoDiferentes,
+                ordenados
+            };
+        }
+
+        function executarComparacao(qtd) {
+            const inputs = [];
+            for (let i = 1; i <= qtd; i++) {
+                inputs.push(document.getElementById(`n${qtd}-${i}`));
+            }
+
+            const caixaFeedback = document.getElementById(`feedback-${qtd}`);
+            const validacao = validarEntradas(inputs);
+
+            if (!validacao.valido) {
+                caixaFeedback.textContent = validacao.mensagemErro;
+                caixaFeedback.classList.add('erro');
+                limparResultadosDOM(qtd);
+                return;
+            }
+
+            caixaFeedback.textContent = '';
+            caixaFeedback.classList.remove('erro');
+
+            try {
+                const res = analisarNumeros(validacao.valores);
+
+                document.getElementById(`out${qtd}-maior`).textContent = formatarNumero(res.maior);
+                document.getElementById(`det${qtd}-maior`).textContent = `Corresponde a: ${res.posicoesMaior.join(', ')}`;
+
+                document.getElementById(`out${qtd}-menor`).textContent = formatarNumero(res.menor);
+                document.getElementById(`det${qtd}-menor`).textContent = `Corresponde a: ${res.posicoesMenor.join(', ')}`;
+
+                document.getElementById(`out${qtd}-iguais`).textContent = res.textoIguais;
+                document.getElementById(`det${qtd}-iguais`).textContent = res.detalheIguais;
+
+                document.getElementById(`out${qtd}-diferentes`).textContent = res.textoDiferentes;
+                document.getElementById(`det${qtd}-diferentes`).textContent = `Amplitude (Maior − Menor): ${formatarNumero(res.amplitude)}`;
+
+                document.getElementById(`ordem-${qtd}`).textContent =
+                    `Ordem crescente: ${res.ordenados.map(formatarNumero).join(' ≤ ')}`;
+
+                renderizarBarrasProporcionais(qtd, validacao.valores, res.menor, res.maior);
+            } catch (erro) {
+                caixaFeedback.textContent = erro.message;
+                caixaFeedback.classList.add('erro');
+            }
+        }
+
+        function limparResultadosDOM(qtd) {
+            document.getElementById(`out${qtd}-maior`).textContent = '—';
+            document.getElementById(`det${qtd}-maior`).textContent = 'Aguarda valores válidos';
+            document.getElementById(`out${qtd}-menor`).textContent = '—';
+            document.getElementById(`det${qtd}-menor`).textContent = 'Aguarda valores válidos';
+            document.getElementById(`out${qtd}-iguais`).textContent = '—';
+            document.getElementById(`det${qtd}-iguais`).textContent = 'Aguarda valores válidos';
+            document.getElementById(`out${qtd}-diferentes`).textContent = '—';
+            document.getElementById(`det${qtd}-diferentes`).textContent = 'Aguarda valores válidos';
+            document.getElementById(`ordem-${qtd}`).textContent = 'Ordem crescente: —';
+            document.getElementById(`barras-${qtd}`).innerHTML = '';
+        }
+
+        function renderizarBarrasProporcionais(qtd, valores, menor, maior) {
+            const contentor = document.getElementById(`barras-${qtd}`);
+            contentor.innerHTML = '';
+
+            const amplitude = maior - menor;
+
+            valores.forEach((valor, indice) => {
+                let percentagem = 100;
+                if (amplitude > 0) {
+                    percentagem = 12 + ((valor - menor) / amplitude) * 88;
+                }
+
+                const linha = document.createElement('div');
+                linha.className = 'linha-barra';
+
+                const rotulo = document.createElement('span');
+                rotulo.className = 'barra-nome';
+                rotulo.textContent = `Número ${indice + 1}`;
+
+                const trilho = document.createElement('div');
+                trilho.className = 'barra-trilho';
+
+                const preenchimento = document.createElement('div');
+                preenchimento.className = 'barra-preenchimento' + (valor === maior ? ' is-max' : '');
+                preenchimento.style.width = `${percentagem.toFixed(1)}%`;
+
+                const textoValor = document.createElement('span');
+                textoValor.className = 'barra-valor';
+                textoValor.textContent = formatarNumero(valor);
+
+                trilho.appendChild(preenchimento);
+                linha.appendChild(rotulo);
+                linha.appendChild(trilho);
+                linha.appendChild(textoValor);
+                contentor.appendChild(linha);
+            });
+        }
+
+        function alternarSeparador(qtd) {
+            const tab2 = document.getElementById('tab-2');
+            const tab3 = document.getElementById('tab-3');
+            const sol2 = document.getElementById('solucao-2');
+            const sol3 = document.getElementById('solucao-3');
+
+            if (qtd === 2) {
+                tab2.setAttribute('aria-selected', 'true');
+                tab3.setAttribute('aria-selected', 'false');
+                sol2.hidden = false;
+                sol3.hidden = true;
+            } else {
+                tab2.setAttribute('aria-selected', 'false');
+                tab3.setAttribute('aria-selected', 'true');
+                sol2.hidden = true;
+                sol3.hidden = false;
+            }
+        }
+
+        function aplicarExemplo(qtd, listaValores) {
+            listaValores.forEach((val, idx) => {
+                const input = document.getElementById(`n${qtd}-${idx + 1}`);
+                if (input) input.value = val;
+            });
+            executarComparacao(qtd);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            [2, 3].forEach(qtd => {
+                const form = document.getElementById(`form-comp-${qtd}`);
+
+                form.addEventListener('submit', (evento) => {
+                    evento.preventDefault();
+                    executarComparacao(qtd);
+                });
+
+                form.addEventListener('reset', () => {
+                    setTimeout(() => {
+                        const feedback = document.getElementById(`feedback-${qtd}`);
+                        feedback.textContent = '';
+                        feedback.classList.remove('erro');
+                        for (let i = 1; i <= qtd; i++) {
+                            document.getElementById(`n${qtd}-${i}`).classList.remove('campo-invalido');
+                        }
+                        limparResultadosDOM(qtd);
+                    }, 0);
+                });
+
+                for (let i = 1; i <= qtd; i++) {
+                    document.getElementById(`n${qtd}-${i}`).addEventListener('input', () => {
+                        executarComparacao(qtd);
+                    });
+                }
+
+                executarComparacao(qtd);
+            });
+        });
+    </script>
+</body>
+</html>
